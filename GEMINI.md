@@ -1,51 +1,51 @@
-# GEMINI.md
+# Comment Clean
 
-## Project Overview
+`Comment Clean` is a command-line utility designed to remove comments from source code files, enhancing the quality of AI-generated code.
 
-`comment-clean` is a command-line utility designed to remove comments from source code files. It aims to support various file formats and provides options for cleaning comments based on line ranges or specific code symbols.
+## Project Documentation
 
-### Key Technologies
-- **Python 3.14**: The primary programming language.
-- **uv**: A fast Python package and project manager.
-- **click**: A Python package for creating beautiful command line interfaces.
-- **rich**: A Python library for rich text and beautiful formatting in the terminal.
+Detailed project specifications, guidelines, and tracks are maintained in the [Conductor](./conductor/index.md) directory:
+
+- **[Product Definition](./conductor/product.md)**: Vision, core features, and target users.
+- **[Product Guidelines](./conductor/product-guidelines.md)**: Branding, prose style, and UX principles.
+- **[Tech Stack](./conductor/tech-stack.md)**: Core technologies (Python 3.14, uv, tree-sitter, etc.).
+- **[Development Workflow](./conductor/workflow.md)**: TDD process, task lifecycle, and commit guidelines.
+- **[Code Style Guides](./conductor/code_styleguides/index.md)**: Language-specific coding standards ([Python](./conductor/code_styleguides/python.md), [TypeScript](./conductor/code_styleguides/typescript.md)).
+- **[Project Tracks](./conductor/tracks.md)**: Current development progress and roadmap.
 
 ## Building and Running
 
 ### Prerequisites
-- [uv](https://github.com/astral-sh/uv) must be installed on your system.
+- [uv](https://github.com/astral-sh/uv) must be installed.
 
 ### Installation
-To install the project dependencies, run:
 ```bash
 uv sync
 ```
 
-### Running the CLI
-You can run the tool directly using `uv run`:
+### Running Tasks
+It's recommended to use just to run tasks
 ```bash
-uv run main.py --help
-uv run main.py --version
+# run the program with args
+just run "clean main.py#1-3"
+
+# show version
+just run --version
+
+# run the tests
+just test
+
+# Clean command help
+uv run main.py clean --help
 ```
 
-### Planned Usage (from README)
+## Planned Usage
 - **Remove all comments**: `comment-clean <filename>`
 - **Remove comments with ranges**: `comment-clean <filename>#<start>-<end>`
 - **Use symbols**: `comment-clean <filename>@<symbol>`
 
-## Development Conventions
 
 ### Code Structure
-- `main.py`: The entry point for the CLI. It uses `click` to define commands and options.
-- `src/help.txt`: Contains the help message text used by the CLI.
-- `pyproject.toml`: Defines project metadata, dependencies, and build requirements.
-
-### Coding Style
-- Follow standard Python (PEP 8) conventions.
-- Use `click` for CLI argument parsing and `rich` for terminal output formatting.
-- The project uses `importlib.metadata` for version management.
-
-### TODOs
-- Implement the core comment-stripping logic.
-- Add support for different programming languages (Python, TypeScript, etc.).
-- Implement range-based and symbol-based comment removal as described in the README.
+- `main.py`: CLI entry point using `click`.
+- `src/parser.py`: Comment identification logic using `tree-sitter`.
+- `tests/`: Test suite (managed via `pytest`).
