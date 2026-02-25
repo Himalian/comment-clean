@@ -1,0 +1,10 @@
+Comment clean, a tool to remove comments from source code.
+usage: comment-clean [OPTIONS] COMMAND [ARGS]...
+
+Options:
+--version  Show the version and exit.
+--help     Show this message and exit.
+
+Commands:
+help  Show this message and exit.
+
