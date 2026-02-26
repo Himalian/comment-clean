@@ -39,13 +39,3 @@ just test
 uv run main.py clean --help
 ```
 
-## Planned Usage
-- **Remove all comments**: `comment-clean <filename>`
-- **Remove comments with ranges**: `comment-clean <filename>#<start>-<end>`
-- **Use symbols**: `comment-clean <filename>@<symbol>`
-
-
-### Code Structure
-- `main.py`: CLI entry point using `click`.
-- `src/parser.py`: Comment identification logic using `tree-sitter`.
-- `tests/`: Test suite (managed via `pytest`).

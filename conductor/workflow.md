@@ -63,7 +63,7 @@ All tasks follow lifecycles below:
 
 ### Phase Completion Verification and Checkpointing Protocol
 
-**Trigger:** This protocol is executed immediately after a task is completed that also concludes a phase in `plan.md`.
+**Trigger:** This protocol is executed immediately after a the entire track is completed.
 
 1.  **Announce Protocol Start:** Inform the user that the phase is complete and the verification and checkpointing protocol has begun.
 
@@ -122,7 +122,7 @@ All tasks follow lifecycles below:
     -   **Step 8.3: Write Plan:** Write the updated content back to `plan.md`.
     
 9. **Commit Plan Update:**
-    
+   
     - **Action:** Stage the modified `plan.md` file.
     - **Action:** Commit this change with a descriptive message following the format `conductor(plan): Mark phase '<PHASE NAME>' as complete`.
     

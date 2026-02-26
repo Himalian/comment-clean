@@ -2,12 +2,21 @@
 
 A tool to remove comments from source code.
 
-## Examples 
+## Usage
+
+Currently supports Python (`.py`) files.
+
+### Clean All Comments
+To remove all single-line comments from a file:
 ```bash
-# Remove all comments from a file
-comment-clean main.py
-# Remove comments with ranges
-comment-clean main.py#22-33
-# use symbols
-comment-clean main.ts@getUserInfo
+uv run main.py <filename>
 ```
+Example:
+```bash
+uv run main.py script.py
+```
+
+### Planned Features
+- **Range-based cleaning**: `uv run main.py script.py#10-20`
+- **Symbol-based cleaning**: `uv run main.py script.py@my_function`
+- **Other languages**: TypeScript, Go, etc.

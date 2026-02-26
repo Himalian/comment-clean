@@ -5,7 +5,8 @@
 - **uv**: A high-performance Python package and project manager, ensuring fast and reliable dependency management.
 
 ## Parsing & Validation
-- **tree-sitter**: A robust parsing tool used to build an incremental syntax tree for various source files, enabling accurate comment identification.
+- **tree-sitter (v0.25.2)**: A robust parsing tool used to build an incremental syntax tree for various source files, enabling accurate comment identification.
+- **tree-sitter-python (v0.25.0)**: Python grammar for tree-sitter.
 - **pydantic**: Used for data validation and settings management, ensuring structured and safe data handling within the application.
 
 ## CLI Frameworks
